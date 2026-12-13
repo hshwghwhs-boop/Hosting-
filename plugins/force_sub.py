@@ -11,8 +11,6 @@ from helpers import _edit_safe
 
 _verified_cache = {}
 
-CACHE_SECONDS = 300
-
 _MEMBER_STATUSES = (
     'creator',
     'administrator',
@@ -78,7 +76,6 @@ def get_missing_channels(user_id):
         if cid not in checked:
             checked[cid] = _is_member(cid, user_id)
 
-        # IMPORTANT:
         # Only confirmed membership is accepted.
         # False or None means verification is required.
 
@@ -89,7 +86,7 @@ def get_missing_channels(user_id):
 
 
 # ==========================================
-# VERIFY REQUIREMENT
+# LIVE MEMBERSHIP VERIFICATION
 # ==========================================
 
 def needs_join(user_id):
@@ -104,13 +101,10 @@ def needs_join(user_id):
     if user_id in admin_ids:
         return False
 
-    cached_time = _verified_cache.get(user_id)
+    # IMPORTANT:
+    # No cache is used.
+    # Every message and command checks all channels again.
 
-    if cached_time:
-        if time.time() - cached_time < CACHE_SECONDS:
-            return False
-
-    # Check all channels
     missing = get_missing_channels(user_id)
 
     if missing:
@@ -183,7 +177,7 @@ def _send_join_prompt(chat_id, user_id):
 
 
 # ==========================================
-# BLOCK MESSAGES UNTIL JOINED
+# BLOCK ALL MESSAGES UNTIL JOINED
 # ==========================================
 
 @bot.message_handler(
@@ -219,10 +213,12 @@ def force_sub_callback(call):
         show_alert=True
     )
 
-    _send_join_prompt(
-        call.message.chat.id,
-        call.from_user.id
-    )
+    if call.message:
+
+        _send_join_prompt(
+            call.message.chat.id,
+            call.from_user.id
+        )
 
 
 # ==========================================
@@ -248,7 +244,7 @@ def force_sub_verify(call):
 
         return
 
-    # Always check membership again
+    # Always check every channel again
     missing = get_missing_channels(user_id)
 
     if missing:
