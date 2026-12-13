@@ -10,6 +10,7 @@ from helpers import kill_process_tree
 from keep_alive import keep_alive
 
 # --- Load plugins (importing them registers their handlers) ---
+import plugins.force_sub   # MUST be first: blocks users who have not joined the channels
 import plugins.user_menu
 import plugins.admin_menu
 import plugins.commands
