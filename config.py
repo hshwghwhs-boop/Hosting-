@@ -32,6 +32,19 @@ YOUR_USERNAME = '@SUPRME_DEFAULTERS'
 
 UPDATE_CHANNEL = '@geto_bot_hub'
 
+# --- Force Subscribe: user must join ALL of these before using the bot ---
+# NOTE: the bot must be ADMIN in every channel/group listed here, otherwise it cannot check membership.
+FORCE_SUB_ENABLED = True
+FORCE_SUB_CHANNELS = [
+    {"name": "💬 𝐂ʜᴀᴛᴛɪɴɢ 𝐆ʀᴏᴜᴘ 🫶", "url": "https://t.me/+Myanhu4a7tllZGU1", "id": -1004350454285},
+    {"name": "👑 𝐒ᴜᴅᴏ 𝐔ꜱᴇ ✨ +", "url": "https://t.me/GETO_SUDO_USE", "id": "@GETO_SUDO_USE"},
+    {"name": " ⚡ 𝐒ᴜᴅᴏ 🌸", "url": "https://t.me/ABOUT_GETO/50", "id": "@ABOUT_GETO"},
+    {"name": "📢 𝐔ᴘᴅᴀᴛᴇ 𝐂ʜᴀɴɴᴇʟ 💌", "url": "https://t.me/ABOUT_GETO", "id": "@ABOUT_GETO"},
+    {"name": "🤖 𝐁ᴏᴛ 𝐇ᴜʙ 🧸", "url": "https://t.me/geto_bot_hub", "id": "@geto_bot_hub"},
+    {"name": "📦 𝐌ʏ 𝐁ᴏᴛꜱ 🎀", "url": "https://t.me/geto_bot_hub/4", "id": -1004350454285},
+    {"name": "💫 𝐇ᴏꜱᴛ 𝐆ʀᴏᴜᴩ ⚜️", "url": "https://t.me/SUPRME_DEFAULTERS", "id": "@SUPRME_DEFAULTERS"},
+     ]
+
 ADMIN_APPROVAL_REQUIRED = True
 
 if not TOKEN or not OWNER_ID:
