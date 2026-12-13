@@ -48,7 +48,7 @@ FORCE_SUB_ENABLED = True
 FORCE_SUB_CHANNELS = [
     {
         "name": "💬 𝐂ʜᴀᴛᴛɪɴɢ 𝐆ʀᴏᴜᴘ 🫶",
-        "url": "https://t.me/+Myanhu4a7tllZGU1",
+        "url": "https://t.me/+zak-98kuyx41ZGM1",
         "id": -1004350454285
     },
     {
