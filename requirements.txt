@@ -2,3 +2,6 @@ pyTelegramBotAPI
 Flask
 psutil
 requests
+telethon
+python-dotenv
+yt-dlp[default]
